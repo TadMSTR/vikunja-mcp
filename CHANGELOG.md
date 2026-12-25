@@ -9,7 +9,8 @@ All notable changes to this project are documented here. Format follows
 ### Added
 - **Secret scanning (repo standard B14).** `.github/workflows/secret-scan.yml` runs gitleaks
   8.30.1 (pinned by version and SHA-256) over full history, every branch, tag and PR head,
-  on push to `main`, on every pull request and weekly. `--log-opts="--all --full-history -m
+  on push to `main`, on every pull request and weekly, with the checkout and setup-python
+  SHAs the other workflows already use. `--log-opts="--all --full-history -m
   --text"` reads merge resolutions and paths git would diff as binary. A finding exits 42 and
   fails the job; any other non-zero exit is reported as a scanner error, not a clean result.
 - **`tests/check_gitleaks_gate.py`**, run before the scan: it checks that the workflow's scan
