@@ -75,7 +75,9 @@ updates:
     schedule:
       interval: "weekly"
     # Explicit, and sized to this repo: 11 distinct actions across .github/workflows/, with
-    # codeql-action's three subpaths counted once because they are grouped below. That is the
+    # codeql-action's three subpaths counted once because they are grouped below. Recounted
+    # 2026-12-24 after secret-scan.yml landed: it uses checkout and setup-python, both already
+    # counted, so the number did not move. That is the
     # most open PRs this ecosystem can ever need, so no bump is held back. The default of 5 is
     # not a safe floor: at the cap Dependabot does not queue the next bump, it never raises
     # it, and nothing reports that (vikunja#932, #937).
