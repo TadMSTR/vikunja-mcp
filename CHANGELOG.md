@@ -6,6 +6,27 @@ All notable changes to this project are documented here. Format follows
 
 ## [Unreleased]
 
+### Added
+- **Secret scanning (repo standard B14).** `.github/workflows/secret-scan.yml` runs gitleaks
+  8.30.1 (pinned by version and SHA-256) over full history, every branch, tag and PR head,
+  on push to `main`, on every pull request and weekly. `--log-opts="--all --full-history -m
+  --text"` reads merge resolutions and paths git would diff as binary. A finding exits 42 and
+  fails the job; any other non-zero exit is reported as a scanner error, not a clean result.
+- **`tests/check_gitleaks_gate.py`**, run before the scan: it checks that the workflow's scan
+  step and `.gitleaks.toml` are exactly the shapes it knows, refuses an inline allow marker in
+  history or a `.gitleaksignore`, then plants synthetic credentials in throwaway copies (root,
+  `tests/`, a merge resolution, `-diff`/`binary` paths, a NUL-byte file) and requires each to
+  be found, and the real tree to scan clean. Copied from agent-bus `38d5a31`, with no
+  repo-specific plants. Known limits, unchanged: Git LFS content is outside the scan, the
+  workflow check outside the scan step is a text check, and gitleaks' default path allowlist
+  skips images and PDFs.
+- **`.gitleaks.toml`**: `[extend] useDefault = true` and nothing else. Without it the probe
+  has no config to check, and an allowlist-only config would load zero rules.
+
+### Changed
+- `.github/dependabot.yml`: the github-actions limit comment records the recount after
+  `secret-scan.yml` (still 11).
+
 ## [0.13.0] — 2026-10-27
 
 Tools for incremental ticket sweeps. Every default is unchanged, so existing callers see no
